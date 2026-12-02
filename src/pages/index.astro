@@ -13,6 +13,31 @@ import { AppShowcase, type AppScreen } from "@/components/app-showcase"
 import { HeroShowcaseVideo } from "@/components/hero-showcase-video"
 import { Fuel, Mountain, Users, Scale, Instagram, Linkedin, Github, Facebook, TrendingUp, Zap, MessageCircle, RefreshCw, CalendarX, IdCard, Wallet, Gauge } from "lucide-react"
 
+// Programas que apoyan a Rodar Libre (sección "Apoyan"), junto a Libres en 2 Ruedas
+const supporters = [
+  {
+    label: "OVHcloud Startup Program",
+    program: "Startup Program",
+    href: "https://startup.ovhcloud.com/en/",
+    logo: "/supporters/ovhcloud.svg",
+    alt: "Logo de OVHcloud",
+  },
+  {
+    label: "DigitalOcean Hatch",
+    program: "Hatch",
+    href: "https://www.digitalocean.com/hatch",
+    logo: "/supporters/digitalocean.svg",
+    alt: "Logo de DigitalOcean",
+  },
+  {
+    label: "Claude for Startups",
+    program: "for Startups",
+    href: "https://www.anthropic.com/startups",
+    logo: "/supporters/claude.svg",
+    alt: "Logo de Claude",
+  },
+]
+
 // Textos tomados de la ficha de Google Play 1.24.0 (expo/store-assets/1.24.0/listing)
 const features = [
   { icon: Scale, title: "Multas del SIMIT", body: "Consulta tus multas y comparendos, vehículo por vehículo" },
@@ -597,13 +622,13 @@ const appScreens = getAppScreens()
       <section id="apoyan" class="px-4 py-12 scroll-mt-28">
         <div class="max-w-4xl mx-auto">
           <h2 class="font-serif font-bold text-2xl text-center mb-8 text-foreground">Apoyan</h2>
-          <div class="flex justify-center">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 justify-items-center">
             <a
               href="https://www.youtube.com/@Libresen2Ruedas/videos"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visitar el canal de YouTube de Libres en 2 Ruedas"
-              class="block transition-opacity hover:opacity-80"
+              class="block w-full max-w-[240px] transition-opacity hover:opacity-80"
             >
               <img
                 src="/libres_en_2_ruedas.webp"
@@ -612,9 +637,27 @@ const appScreens = getAppScreens()
                 height="404"
                 loading="lazy"
                 decoding="async"
-                class="w-full max-w-[240px] mx-auto object-contain rounded-2xl"
+                class="w-full object-contain rounded-2xl"
               />
             </a>
+            {supporters.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} (se abre en nueva ventana)`}
+                class="flex w-full max-w-[240px] aspect-[480/404] flex-col items-center justify-center gap-3 rounded-2xl bg-black px-6 transition-opacity hover:opacity-80"
+              >
+                <img
+                  src={s.logo}
+                  alt={s.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-9 w-full object-contain"
+                />
+                <span class="text-xs font-medium tracking-wide text-white/70">{s.program}</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
