@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro"
-import { Shield, Mail, Lock, Eye, UserCheck, FileText, Calendar, AlertCircle, Bot } from "lucide-react"
+import { Shield, Mail, Lock, Eye, UserCheck, FileText, Calendar, AlertCircle, Bot, Users } from "lucide-react"
 
 const title = "Política de Privacidad - Rodar Libre"
 const description =
@@ -33,7 +33,7 @@ const description =
             </div>
             <div>
               <h1 class="font-serif font-bold text-3xl md:text-4xl text-foreground">Política de Privacidad</h1>
-              <p class="text-muted-foreground">Última actualización: 7 de noviembre, 2026</p>
+              <p class="text-muted-foreground">Última actualización: 4 de diciembre, 2026</p>
             </div>
           </div>
         </div>
@@ -92,7 +92,10 @@ const description =
                   <div class="bg-card border border-border rounded-lg p-4">
                     <h4 class="font-sans font-semibold text-foreground mb-3">Información de la Cuenta:</h4>
                     <ul class="space-y-2 text-muted-foreground">
-                      <li><strong class="text-foreground">Nombre:</strong> Usado para comunicación dentro de la app</li>
+                      <li>
+                        <strong class="text-foreground">Nombre:</strong> Usado para comunicación dentro de la app y, si te
+                        apuntas a una rodada o un evento de un club, para que quienes lo organizan sepan quién va (sección 7)
+                      </li>
                       <li><strong class="text-foreground">Dirección de Email:</strong> Usado para crear la cuenta, autenticación y comunicación.</li>
                     </ul>
                   </div>
@@ -219,8 +222,11 @@ const description =
                 </div>
 
                 <p class="text-muted-foreground mb-4">
-                  No vendemos, rentamos o compartimos tu información personal con terceros para marketing o cualquier otro propósito.
+                  No vendemos ni rentamos tu información personal, y no la compartimos con terceros para marketing.
                   Tus datos se usan exclusivamente para proporcionar el servicio Rodar Libre y mejorar tu experiencia personal.
+                  Solo mostramos datos tuyos a otras personas en un caso, que tú eliges: cuando dices «Voy a ir» a una rodada o
+                  un evento de un club desde la App, quienes lo organizan ven tu nombre y la placa del vehículo en que vas,
+                  como se explica en la sección 7.
                   Si usas el Asistente de Tránsito IA (beta), tus preguntas se envían a un proveedor de inteligencia artificial
                   para generar las respuestas, como se explica en la sección 6.
                 </p>
@@ -421,7 +427,7 @@ const description =
 
                 <h3 class="font-serif font-bold text-xl text-foreground mb-4">6.8. Tus derechos sobre estos datos</h3>
                 <p class="text-muted-foreground mb-8">
-                  Además de lo indicado en la sección 7, la Ley 1581 de 2012 (hábeas data) te permite conocer, actualizar,
+                  Además de lo indicado en la sección 8, la Ley 1581 de 2012 (hábeas data) te permite conocer, actualizar,
                   rectificar y pedir la supresión de tus datos, y revocar la autorización que diste al aceptar el aviso del
                   asistente. Puedes ver las conversaciones guardadas en tu cuenta desde la App. Para todo lo demás, escribe a
                   <strong class="text-primary"> hola@rodarlibre.co</strong> desde el correo de tu cuenta.
@@ -440,6 +446,99 @@ const description =
             </div>
           </section>
 
+          {/* Clubs, rides and events */}
+          <section id="rodadas" class="mb-12 scroll-mt-24">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="p-2 bg-primary/10 rounded-lg mt-1">
+                <Users className="w-5 h-5 text-primary" />
+              </div>
+              <div class="w-full">
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">7. Clubes, rodadas y eventos</h2>
+                <div class="space-y-4 text-muted-foreground mb-8">
+                  <p>
+                    En la App puedes ver rodadas y eventos de clubes, unirte a un club y decir «Voy a ir».
+                    <strong class="text-foreground"> Todo esto es opcional.</strong> Puedes usar Rodar Libre sin unirte a
+                    ningún club y sin apuntarte a ninguna rodada, y ninguna otra función de la App depende de ello.
+                  </p>
+                  <p>
+                    Unirte a un club no le muestra tu nombre a nadie: tu club solo ve cuántos de los suyos usan Rodar Libre,
+                    nunca quiénes. Lo único que ven quienes organizan es lo que compartes al decir «Voy a ir», que se explica
+                    a continuación.
+                  </p>
+                </div>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.1. Qué ven quienes organizan cuando dices «Voy a ir»</h3>
+                <p class="text-muted-foreground mb-4">
+                  Algunos clubes organizan sus propias rodadas y eventos en Rodar Libre. Cuando dices «Voy a ir» a uno de
+                  ellos, la App te muestra antes un aviso con lo que van a ver quienes lo organizan. Si confirmas, ven:
+                </p>
+                <ul class="space-y-2 text-muted-foreground mb-4">
+                  <li>
+                    <strong class="text-foreground">Tu nombre y la inicial de tu apellido</strong> (por ejemplo, «Camila R.»).
+                    Si tu cuenta no tiene nombre, aparece «Piloto».
+                  </li>
+                  <li><strong class="text-foreground">El vehículo en que vas:</strong> marca, línea y placa.</li>
+                  <li><strong class="text-foreground">Cuándo dijiste «Voy a ir».</strong></li>
+                </ul>
+                <p class="text-muted-foreground mb-4">
+                  En esa lista no aparecen tu correo, tu apellido completo, tus otros vehículos, tus documentos, tus multas ni
+                  tu ubicación.
+                </p>
+                <div class="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-8">
+                  <p class="text-muted-foreground">
+                    <strong class="text-foreground">Apuntarte por la App es opcional, pero al hacerlo compartes estos datos.</strong>{" "}
+                    No hay forma de decir «Voy a ir» a estas rodadas sin mostrarlos. Si prefieres no compartirlos, no te
+                    apuntes por la App.
+                  </p>
+                </div>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.2. Quién los ve</h3>
+                <p class="text-muted-foreground mb-4">
+                  Las personas que organizan ese club en Rodar Libre, a quienes les dimos ese acceso, y el equipo de Rodar
+                  Libre, que opera el servicio. No los ven las demás personas que van ni otros clubes.
+                </p>
+                <p class="text-muted-foreground mb-8">
+                  Los demás usuarios, y quien abra la página pública de la rodada, solo pueden ver cuántas personas van, y
+                  únicamente cuando quien organiza decide mostrarlo y son tres o más. Nunca quiénes.
+                </p>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.3. Para qué</h3>
+                <p class="text-muted-foreground mb-8">
+                  Por la seguridad de todos en la rodada: para que quienes la organizan sepan quién va y en qué vehículo. No
+                  los usamos para publicidad y nunca los vendemos.
+                </p>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.4. Hasta cuándo</h3>
+                <p class="text-muted-foreground mb-8">
+                  Quienes organizan pueden ver la lista hasta el final del día siguiente a la rodada o el evento (hora de
+                  Colombia). Después deja de mostrarse. En tu cuenta queda el registro de que dijiste «Voy a ir», que se borra
+                  cuando eliminas tu cuenta.
+                </p>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.5. Cómo dejar de compartir</h3>
+                <p class="text-muted-foreground mb-4">
+                  Con «Ya no voy»: dejas de estar apuntado y quienes organizan dejan de ver tu nombre y tu placa en ese
+                  momento. También dejan de verlos si eliminas tu cuenta, si esa persona deja de organizar el club o si el
+                  club deja de organizar sus rodadas en Rodar Libre. Si eliminas el vehículo, deja de mostrarse su placa.
+                </p>
+                <p class="text-muted-foreground mb-8">
+                  No podemos deshacer lo que alguien ya haya visto mientras estabas en la lista.
+                </p>
+
+                <h3 class="font-serif font-bold text-xl text-foreground mb-4">7.6. Tu autorización</h3>
+                <p class="text-muted-foreground mb-4">
+                  Al confirmar «Voy a ir» después de leer el aviso autorizas el tratamiento descrito en esta sección (Ley 1581
+                  de 2012). Guardamos en tu cuenta cuándo lo confirmaste y qué versión del aviso leíste. Si cambia lo que se
+                  comparte, el aviso cambia de versión y la App te lo muestra de nuevo antes de tu siguiente «Voy a ir».
+                </p>
+                <p class="text-muted-foreground">
+                  Si usas una versión de la App que todavía no muestra el aviso, tu «Voy a ir» se cuenta, pero tu nombre y
+                  tu placa no se muestran a nadie.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* User Rights */}
           <section class="mb-12">
             <div class="flex items-start gap-4 mb-6">
@@ -447,7 +546,7 @@ const description =
                 <UserCheck className="w-5 h-5 text-primary" />
               </div>
               <div class="w-full">
-                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">7. Derechos del Usuario y Control de Datos</h2>
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">8. Derechos del Usuario y Control de Datos</h2>
                 <p class="text-muted-foreground mb-6">
                   Tienes control sobre tu información personal. Como usuario, tienes derecho a:
                 </p>
@@ -481,7 +580,7 @@ const description =
                 <Calendar className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">8. Características Futuras</h2>
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">9. Características Futuras</h2>
                 <p class="text-muted-foreground">
                   Como se anunció en nuestra página de inicio (rodarlibre.co), planeamos introducir nuevas características en el futuro.
                   Esta Política de Privacidad se actualizará para reflejar cualquier cambio en nuestras prácticas de recopilación o uso de datos.
@@ -498,7 +597,7 @@ const description =
                 <Shield className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">9. Privacidad de Menores</h2>
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">10. Privacidad de Menores</h2>
                 <p class="text-muted-foreground">
                   Nuestra App no está destinada para uso de menores de 13 años. No recopilamos conscientemente información personal
                   de menores de 13 años. Si nos damos cuenta de que hemos recopilado dicha información, tomaremos medidas para eliminarla.
@@ -514,7 +613,7 @@ const description =
                 <FileText className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">10. Cambios a esta Política de Privacidad</h2>
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">11. Cambios a esta Política de Privacidad</h2>
                 <p class="text-muted-foreground">
                   Podemos actualizar esta Política de Privacidad de vez en cuando. Te notificaremos de cualquier cambio publicando
                   la nueva política en esta página y actualizando la fecha de &quot;Última actualización&quot;. Se te recomienda revisar
@@ -531,7 +630,7 @@ const description =
                 <Mail className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">11. Contáctanos</h2>
+                <h2 class="font-serif font-bold text-2xl text-foreground mb-4">12. Contáctanos</h2>
                 <p class="text-muted-foreground mb-4">
                   Si tienes alguna pregunta, inquietud o solicitud sobre esta Política de Privacidad o tus datos, por favor contáctanos en:
                 </p>
