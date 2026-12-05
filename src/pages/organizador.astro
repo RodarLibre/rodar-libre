@@ -1,0 +1,86 @@
+---
+// «Soy organizador» desde WhatsApp: https://rodarlibre.co/organizador#<código>. Rodar Libre le manda este enlace a
+// quien va a organizar las rodadas de un club. WhatsApp no deja tocar un enlace rodarlibre://, así que esta página
+// lleva a la app con un botón que abre rodarlibre://organizer/join?code=<código>.
+//
+// El código va después del «#» y no en la ruta ni en la consulta. El navegador no manda esa parte al servidor, así
+// que no queda en los registros de Vercel, el rastreador de WhatsApp no la ve, y el script de abajo la borra de la
+// barra de direcciones antes de que corra la analítica. La página es estática: no llama a la API ni valida el código
+// (la app lo hace). Contrato: §4.1 de docs/organizer_tools_frontend_agent_guide.md del repositorio de la API.
+import Layout from "@/layouts/Layout.astro"
+import SiteFooter from "@/components/site-footer.astro"
+import StoreButtons from "@/components/store-buttons.astro"
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/store-links"
+
+const title = "Organiza con tu club - Rodar Libre"
+const description = "Abre Rodar Libre para empezar a organizar las rodadas de tu club."
+
+const primaryButton =
+  "flex items-center justify-center gap-3 w-full h-14 rounded-2xl bg-primary text-primary-foreground text-lg font-bold shadow-lg hover:bg-primary/90 active:scale-95 transition-all"
+---
+
+<Layout title={title} description={description} noindex>
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <div class="min-h-screen bg-background text-foreground">
+    <div class="relative z-10">
+      <main id="contenido" class="px-4 pt-24 pb-14 min-h-[75vh]">
+        <article class="max-w-xl mx-auto space-y-6">
+          <header class="space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Organizadores</p>
+            <h1 class="font-serif font-black text-3xl leading-tight text-foreground text-balance">
+              Organiza las rodadas de tu club
+            </h1>
+          </header>
+
+          <section id="con-codigo" class="space-y-4" hidden>
+            <p class="text-muted-foreground text-base text-pretty">
+              Abre Rodar Libre con este botón. Tu código ya va incluido.
+            </p>
+            <a id="abrir-app" href="rodarlibre://organizer/join" class={primaryButton}>Abrir en Rodar Libre</a>
+            <div class="rounded-2xl border border-border bg-muted/20 p-5 space-y-2">
+              <p class="text-sm text-muted-foreground">
+                Si el botón no abre la app, escribe el código en la app, en <strong class="text-foreground">Más → Soy organizador</strong>:
+              </p>
+              <p id="codigo" class="font-mono font-bold text-2xl tracking-[0.25em] text-foreground select-all"></p>
+              <p class="text-xs text-muted-foreground">Sirve para una sola persona y vence a los 7 días.</p>
+            </div>
+          </section>
+
+          <section id="sin-codigo" class="space-y-4">
+            <p class="text-muted-foreground text-base text-pretty">
+              Abre Rodar Libre y escribe en <strong class="text-foreground">Más → Soy organizador</strong> el código
+              que te enviamos. Sirve para una sola persona y vence a los 7 días.
+            </p>
+            <a href="rodarlibre://organizer/join" class={primaryButton}>Abrir en Rodar Libre</a>
+          </section>
+
+          <section class="space-y-3 text-center">
+            <p class="text-sm text-muted-foreground">¿Aún no tienes la app? Descárgala:</p>
+            <StoreButtons appStoreUrl={APP_STORE_URL} googlePlayUrl={GOOGLE_PLAY_URL} />
+          </section>
+        </article>
+      </main>
+      <SiteFooter />
+    </div>
+  </div>
+
+  <script is:inline>
+    // En línea y antes de la analítica (que el layout carga al final del <body>): lee el código del «#» y lo borra
+    // de la dirección enseguida, para que no llegue a la analítica ni a un historial compartido.
+    ;(function () {
+      var raw = window.location.hash.slice(1)
+      if (!raw) return
+      try {
+        raw = decodeURIComponent(raw)
+      } catch (e) {}
+      // Como la app: mayúsculas, sin espacios ni guiones. El alfabeto lo revisa la API, no la página.
+      var code = raw.replace(/^code=/i, "").replace(/[\s-]/g, "").toUpperCase()
+      history.replaceState(null, "", window.location.pathname + window.location.search)
+      if (!/^[A-Z0-9]{8}$/.test(code)) return
+      document.getElementById("abrir-app").href = "rodarlibre://organizer/join?code=" + code
+      document.getElementById("codigo").textContent = code
+      document.getElementById("con-codigo").hidden = false
+      document.getElementById("sin-codigo").hidden = true
+    })()
+  </script>
+</Layout>

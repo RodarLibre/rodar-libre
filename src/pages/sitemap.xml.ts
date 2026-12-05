@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro"
 
 /** Páginas que no deben aparecer en buscadores (llevan noindex en su <head>). */
-const EXCLUDED = new Set(["og-test", "404"])
+const EXCLUDED = new Set(["og-test", "404", "organizador"])
 
 // Las páginas se descubren en build: una página nueva en src/pages entra sola al sitemap.
 const pageFiles = Object.keys(import.meta.glob("./*.astro"))
